@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "replica-public-sample-manifest-v1",
+  "traces": [
+    {
+      "app": "element",
+      "file": "element.jsonl",
+      "taskId": "EC01",
+      "controller": "human",
+      "interactions": 5,
+      "actions": [
+        "conversation.open_room",
+        "conversation.info_open",
+        "conversation.search_open",
+        "conversation.mark_read",
+        "message.send"
+      ],
+      "inputEvents": 202
+    },
+    {
+      "app": "openim",
+      "file": "openim.jsonl",
+      "taskId": "OC01",
+      "controller": "human",
+      "interactions": 5,
+      "actions": [
+        "message.send",
+        "conversation.open_group",
+        "message.send",
+        "message.send",
+        "conversation.open_group"
+      ],
+      "inputEvents": 165
+    },
+    {
+      "app": "litemall",
+      "file": "litemall.jsonl",
+      "taskId": "LC01",
+      "controller": "human",
+      "interactions": 5,
+      "actions": [
+        "search.open",
+        "product.open",
+        "search.submit",
+        "cart.add",
+        "sku.panel_open"
+      ],
+      "inputEvents": 276
+    },
+    {
+      "app": "store-pos",
+      "file": "store-pos.jsonl",
+      "taskId": "PC01",
+      "controller": "human",
+      "interactions": 5,
+      "actions": [
+        "cart.add",
+        "checkout.open",
+        "cart.add",
+        "cart.add",
+        "cart.add"
+      ],
+      "inputEvents": 66
+    },
+    {
+      "app": "tokodon",
+      "file": "tokodon.jsonl",
+      "taskId": "TC01",
+      "controller": "human",
+      "interactions": 5,
+      "actions": [
+        "timeline.open",
+        "social.mutate",
+        "status.interact",
+        "status.favorite",
+        "status.publish"
+      ],
+      "inputEvents": 243
+    }
+  ]
+}

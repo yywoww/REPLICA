@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "replica-action-catalog-v3",
+  "app": "litemall",
+  "actions": [
+    {
+      "actionId": "search.open",
+      "category": "search"
+    },
+    {
+      "actionId": "search.submit",
+      "category": "search"
+    },
+    {
+      "actionId": "product.open",
+      "category": "commerce_navigation"
+    },
+    {
+      "actionId": "sku.panel_open",
+      "category": "commerce"
+    },
+    {
+      "actionId": "sku.select",
+      "category": "commerce"
+    },
+    {
+      "actionId": "favorite.add",
+      "category": "commerce"
+    },
+    {
+      "actionId": "favorite.remove",
+      "category": "commerce"
+    },
+    {
+      "actionId": "cart.open",
+      "category": "commerce_navigation"
+    },
+    {
+      "actionId": "cart.add",
+      "category": "commerce"
+    },
+    {
+      "actionId": "cart.quantity_change",
+      "category": "commerce"
+    },
+    {
+      "actionId": "cart.selection_change",
+      "category": "commerce"
+    },
+    {
+      "actionId": "cart.remove",
+      "category": "commerce"
+    },
+    {
+      "actionId": "category.open",
+      "category": "commerce_navigation"
+    },
+    {
+      "actionId": "checkout.open",
+      "category": "commerce"
+    },
+    {
+      "actionId": "image_preview.open",
+      "category": "media"
+    },
+    {
+      "actionId": "image_preview.close",
+      "category": "media"
+    }
+  ]
+}
