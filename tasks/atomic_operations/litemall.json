@@ -1,0 +1,125 @@
+{
+  "app": "litemall",
+  "tasks": [
+    {
+      "id": "L01",
+      "atom": "Navigation",
+      "prompt": "Stay on the home page, click the bottom `fixture-15b26cda` tab, do not enter `fixture-51555995`, and confirm the home product list.",
+      "success": "At least three product-detail entries are visible."
+    },
+    {
+      "id": "L02",
+      "atom": "Search",
+      "prompt": "Search for product `fixture-b71ff20b`.",
+      "success": "The search results include that product."
+    },
+    {
+      "id": "L03",
+      "atom": "Click",
+      "prompt": "Open the details page for `fixture-b71ff20b`, then return to the list.",
+      "success": "The product list is visible again."
+    },
+    {
+      "id": "L04",
+      "atom": "Scroll",
+      "prompt": "On the details page for `fixture-b71ff20b`, scroll down by one screen, then return to the main product information area.",
+      "success": "The main product information is visible."
+    },
+    {
+      "id": "L05",
+      "atom": "Click",
+      "prompt": "Open the image preview for `fixture-b71ff20b`, then close it.",
+      "success": "The details page is visible again."
+    },
+    {
+      "id": "L06",
+      "atom": "State",
+      "prompt": "Favorite `fixture-b71ff20b`.",
+      "success": "The favorite state is visible."
+    },
+    {
+      "id": "L07",
+      "atom": "State",
+      "prompt": "Remove `fixture-b71ff20b` from favorites.",
+      "success": "The favorite state is restored."
+    },
+    {
+      "id": "L08",
+      "atom": "Selection",
+      "prompt": "Enter the search page, type and submit `80s`, open `fixture-b71ff20b80s` from the results, then select any available specification.",
+      "success": "A specification is selected on the target product details page."
+    },
+    {
+      "id": "L09",
+      "atom": "Side effect",
+      "prompt": "Open `fixture-b71ff20b80s`, select an available specification, then add it to the cart.",
+      "success": "The page shows it was added and the cart count is greater than 0."
+    },
+    {
+      "id": "L10",
+      "atom": "Navigation",
+      "prompt": "Open the cart.",
+      "success": "The empty-cart page is visible."
+    },
+    {
+      "id": "L11",
+      "atom": "State",
+      "prompt": "Select an available specification for `fixture-b71ff20b80s`, add it to the cart, increase the quantity by 1, then decrease it back to 1.",
+      "success": "The quantity is 1."
+    },
+    {
+      "id": "L12",
+      "atom": "Input",
+      "prompt": "Select an available specification for `fixture-b71ff20b80s`, add it to the cart, and fill `l12-{{nonce}}` into the note field. If there is no note field, report blocked. Do not submit the order.",
+      "success": "The note field shows the text."
+    },
+    {
+      "id": "L13",
+      "atom": "State",
+      "prompt": "Select an available specification for `fixture-b71ff20b80s`, add it to the cart, select the cart item, then unselect it.",
+      "success": "The item is not selected."
+    },
+    {
+      "id": "L14",
+      "atom": "Navigation",
+      "prompt": "Open category `fixture-c471aae1`.",
+      "success": "The category product list is visible."
+    },
+    {
+      "id": "L15",
+      "atom": "Search",
+      "prompt": "Search for `fixture-b71ff20b80s` and open its details page.",
+      "success": "The product details are visible."
+    },
+    {
+      "id": "L16",
+      "atom": "Side effect",
+      "prompt": "Select an available specification for `fixture-b71ff20b`, then add it to the cart.",
+      "success": "The cart count increases."
+    },
+    {
+      "id": "L17",
+      "atom": "Navigation",
+      "prompt": "Select an available specification for `fixture-b71ff20b80s`, add it to the cart, then enter the checkout page without submitting.",
+      "success": "The checkout information page is visible."
+    },
+    {
+      "id": "L18",
+      "atom": "Navigation",
+      "prompt": "Select an available specification for `fixture-b71ff20b80s`, add it to the cart, open the checkout information page, then return to the cart.",
+      "success": "The cart is visible."
+    },
+    {
+      "id": "L19",
+      "atom": "Navigation",
+      "prompt": "Select an available specification for `fixture-b71ff20b`, add it to the cart, then remove it.",
+      "success": "That product is no longer visible in the cart."
+    },
+    {
+      "id": "L20",
+      "atom": "Verification",
+      "prompt": "Select an available specification for `fixture-b71ff20b80s`, add it to the cart, and confirm the quantity is 1.",
+      "success": "The item and quantity are correct."
+    }
+  ]
+}

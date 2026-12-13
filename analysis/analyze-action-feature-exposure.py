@@ -3,15 +3,22 @@
 
 import argparse
 import csv
+import importlib.util
 import json
 import math
 from collections import defaultdict
-from datetime import datetime
 from pathlib import Path
 
 
+spec = importlib.util.spec_from_file_location(
+    "window_features", Path(__file__).with_name("build-window-features.py")
+)
+WINDOW = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(WINDOW)
+
+
 OPERATORS = ("codex", "hermes", "human", "openclaw")
-GROUPS = ("operation", "time", "space", "sequence", "recovery")
+GROUPS = tuple(WINDOW.EXPOSURE_PREFIXES)
 
 
 def parse_args():
@@ -37,136 +44,14 @@ def write_csv(path, rows, fieldnames=None):
         writer.writerows(rows)
 
 
-def numeric_time(event):
-    value = event.get("at")
-    try:
-        value = float(value)
-        if math.isfinite(value):
-            return value
-    except (TypeError, ValueError):
-        pass
-    received = event.get("receivedAt")
-    if received:
-        try:
-            return datetime.fromisoformat(received.replace("Z", "+00:00")).timestamp() * 1000
-        except ValueError:
-            pass
-    return None
-
-
-def event_kind(event):
-    return str(event.get("kind") or event.get("type") or event.get("name") or "").lower()
-
-
-def event_bucket(event):
-    kind = event_kind(event).replace("_", "-")
-    if "pointermove" in kind or "pointer-move" in kind:
-        return "pointer_move"
-    if "pointerdown" in kind or "pointer-down" in kind:
-        return "pointer_down"
-    if "pointerup" in kind or "pointer-up" in kind:
-        return "pointer_up"
-    if kind == "click":
-        return "click"
-    if "keydown" in kind or "key-down" in kind:
-        return "key_down"
-    if "keyup" in kind or "key-up" in kind:
-        return "key_up"
-    if "wheel" in kind:
-        return "wheel"
-    if "scroll" in kind:
-        return "scroll"
-    if "focus" in kind:
-        return "focus"
-    if any(token in kind for token in ("input", "text", "composition", "edit")):
-        return "edit"
-    return "other"
-
-
-def pointer(event):
-    point = event.get("pointer") or (event.get("data") or {}).get("pointer") or {}
-    try:
-        x = float(point.get("x", event.get("x")))
-        y = float(point.get("y", event.get("y")))
-    except (TypeError, ValueError):
-        return None
-    time = numeric_time(event)
-    if not all(math.isfinite(value) for value in (x, y)) or time is None:
-        return None
-    return x, y, time
-
-
-def target_key(event):
-    data = event.get("data") or {}
-    detail = event.get("detail") or {}
-    target = event.get("target") or data.get("target") or detail.get("target") or {}
-    bounds = event.get("targetBounds") or data.get("targetBounds") or detail.get("targetBounds") or {}
-    values = (
-        target.get("stableId"), target.get("role"), target.get("tag"),
-        target.get("targetClass"), bounds.get("left"), bounds.get("top"),
-    )
-    if not any(value is not None and value != "" for value in values):
-        return None
-    return "|".join("" if value is None else str(value) for value in values)
-
-
-def text_input_type(event):
-    data = event.get("data") or {}
-    text = event.get("text") or data.get("text") or {}
-    return str(text.get("inputType") or data.get("inputType") or event.get("inputType") or "")
-
-
-def phase(event):
-    data = event.get("data") or {}
-    detail = event.get("detail") or {}
-    return str(event.get("phase") or data.get("phase") or detail.get("phase") or "").lower()
-
-
 def exposure(interaction):
-    inputs = interaction.get("inputs") or []
-    buckets = [event_bucket(event) for event in inputs]
-    recognized = [bucket for bucket in buckets if bucket != "other"]
-    input_times = [numeric_time(event) for event in inputs]
-    input_times = sorted(value for value in input_times if value is not None)
-    action_time = numeric_time(interaction.get("actionEvent") or {})
-    pointers = [point for point in (pointer(event) for event in inputs) if point is not None]
-
-    targets = [key for key in (target_key(event) for event in inputs) if key is not None]
-    repeated_target = any(left == right for left, right in zip(targets, targets[1:]))
-    deletion = any("delete" in text_input_type(event).lower() for event in inputs)
-    paste = any("insertfrompaste" in text_input_type(event).lower() for event in inputs)
-    retry_action = any(
-        token in str(interaction.get("action") or "").lower()
-        for token in ("retry", "reopen", "refresh", "undo", "cancel")
+    observations = {}
+    WINDOW.row_for_window(
+        interaction.get("app", ""), interaction.get("runId", ""),
+        interaction.get("taskId", ""), [interaction], 1, exposure=observations
     )
-    waiting_gap = False
-    if len(input_times) >= 2 and action_time is not None:
-        duration = max(0.0, action_time - input_times[0])
-        if duration > 0:
-            waiting_gap = any(
-                right - left > duration * 0.2
-                for left, right in zip(input_times, input_times[1:])
-            )
-
-    flags = {
-        "operation": len(recognized) >= 1,
-        "time": len(input_times) >= 2 and action_time is not None,
-        "space": len(pointers) >= 2,
-        "sequence": len(recognized) >= 2,
-        "recovery": any((deletion, paste, repeated_target, retry_action, waiting_gap)),
-    }
-    evidence = {
-        "num_inputs": len(inputs),
-        "num_recognized_inputs": len(recognized),
-        "num_timestamped_inputs": len(input_times),
-        "num_pointer_samples": len(pointers),
-        "has_deletion": int(deletion),
-        "has_paste": int(paste),
-        "has_repeated_target": int(repeated_target),
-        "has_retry_action": int(retry_action),
-        "has_waiting_gap": int(waiting_gap),
-    }
-    return flags, evidence
+    flags = {group: observations.pop(group) for group in GROUPS}
+    return flags, observations
 
 
 def mean(values):
@@ -220,6 +105,7 @@ def main():
     for (run_id, interaction_id), item in sorted(unique.items()):
         meta = expected[run_id]
         flags, evidence = exposure(item)
+        evidence["valid_features"] = json.dumps(evidence["valid_features"])
         detail_rows.append({
             "app": meta["app"], "controller": meta["controller"],
             "task_id": meta["task_id"], "run_id": run_id,
@@ -313,7 +199,7 @@ def main():
               ["run_id", "app", "controller", "task_id"])
 
     report = {
-        "protocol": "raw-observation presence per interaction; operator-specific rates followed by equal-weight operator macro average",
+        "protocol": "valid feature evidence per interaction; operator-specific rates followed by equal-weight operator macro average",
         "selected_runs": len(selected),
         "found_runs": len(found_runs),
         "missing_runs": len(selected - found_runs),
@@ -321,13 +207,6 @@ def main():
         "unique_selected_interactions": len(detail_rows),
         "all_action_types": len(balanced_rows),
         "four_operator_action_types": len(primary),
-        "exposure_definitions": {
-            "operation": ">=1 recognized input event",
-            "time": ">=2 timestamped input events and a timestamped action",
-            "space": ">=2 pointer samples with coordinates and timestamps",
-            "sequence": ">=2 recognized ordered input events",
-            "recovery": "deletion, paste, repeated target, retry-like action, or a >20%-duration waiting gap",
-        },
         "app_summary": app_summary,
     }
     out.mkdir(parents=True, exist_ok=True)

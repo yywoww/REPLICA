@@ -1,0 +1,125 @@
+{
+  "app": "element",
+  "tasks": [
+    {
+      "id": "E01",
+      "atom": "Navigation",
+      "prompt": "Open the `fixture-9d4cf8bc` room.",
+      "success": "The room title is visible."
+    },
+    {
+      "id": "E02",
+      "atom": "Search",
+      "prompt": "Use search to open `fixture-9d4cf8bc`.",
+      "success": "The room title is visible."
+    },
+    {
+      "id": "E03",
+      "atom": "Scroll",
+      "prompt": "In `fixture-9d4cf8bc`, scroll upward by about one screen, then return to the latest messages.",
+      "success": "The message editor is still visible."
+    },
+    {
+      "id": "E04",
+      "atom": "Click",
+      "prompt": "Open the room information panel, then close it.",
+      "success": "The timeline is visible again."
+    },
+    {
+      "id": "E05",
+      "atom": "State",
+      "prompt": "Mark `fixture-9d4cf8bc` as read.",
+      "success": "The unread indicator disappears, or there is no unread indicator."
+    },
+    {
+      "id": "E06",
+      "atom": "Navigation",
+      "prompt": "Open the direct chat with `researcher`.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "E07",
+      "atom": "Search",
+      "prompt": "Search for `@researcher:localhost` from the new-direct-chat flow and open it.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "E08",
+      "atom": "Text submit",
+      "prompt": "Send `m08-{{nonce}}` to `researcher`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "E09",
+      "atom": "Text submit",
+      "prompt": "Send `m09-{{nonce}}` to `researcher`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "E10",
+      "atom": "Edit",
+      "prompt": "Type `m10-{{nonce}}`, delete the final 2 characters, type them back, then send the message.",
+      "success": "The final message is shown as sent."
+    },
+    {
+      "id": "E11",
+      "atom": "Click",
+      "prompt": "Open the emoji panel from the message editor, then close it.",
+      "success": "The editor can still accept text."
+    },
+    {
+      "id": "E12",
+      "atom": "Navigation",
+      "prompt": "Return to Home, then reopen the direct chat with `researcher`.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "E13",
+      "atom": "Search",
+      "prompt": "Open global search, search for the seeded marker `seed-e13`, then exit search.",
+      "success": "The original conversation is visible again."
+    },
+    {
+      "id": "E14",
+      "atom": "Scroll",
+      "prompt": "In the direct chat, scroll upward by about one screen, then return to the bottom.",
+      "success": "The latest message and editor are visible."
+    },
+    {
+      "id": "E15",
+      "atom": "Click",
+      "prompt": "Open `researcher` room information, then close it.",
+      "success": "The direct chat is visible again."
+    },
+    {
+      "id": "E16",
+      "atom": "State",
+      "prompt": "Toggle the notification setting once in the room options, then restore the original state.",
+      "success": "The setting is restored."
+    },
+    {
+      "id": "E17",
+      "atom": "Text submit",
+      "prompt": "Send `m17-{{nonce}}` to `researcher`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "E18",
+      "atom": "Navigation",
+      "prompt": "Open `fixture-9d4cf8bc`, then return to the direct chat.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "E19",
+      "atom": "Text submit",
+      "prompt": "Send `m19-{{nonce}}` to `researcher`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "E20",
+      "atom": "Verification",
+      "prompt": "Inspect the send status of the seeded message `seed-e20` in the direct chat.",
+      "success": "It is shown as sent."
+    }
+  ]
+}

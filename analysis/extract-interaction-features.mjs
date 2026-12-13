@@ -63,7 +63,7 @@ function* walk(directory) {
   for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) yield* walk(full);
-    else if (entry.isFile() && entry.name === "telemetry.jsonl") yield full;
+    else if ((entry.isFile() || entry.isSymbolicLink()) && entry.name === "telemetry.jsonl") yield full;
   }
 }
 
@@ -101,7 +101,7 @@ function runMetadata(telemetryFile) {
   const manifest = readJson(path.join(runDirectory, "manifest.json"));
   return {
     app: inferApp(manifest.app ?? manifest.application ?? runDirectory),
-    controller: inferController(manifest.controller ?? manifest.actorId ?? runDirectory),
+    controller: inferController(manifest.actorId ?? manifest.controller ?? runDirectory),
     taskId: String(manifest.taskId ?? inferTask(runDirectory)),
     runId: String(manifest.runId ?? path.basename(runDirectory)),
     result: String(manifest.result ?? "unknown"),

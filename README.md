@@ -1,56 +1,54 @@
-# REPLICA Anonymous Artifact
+# REPLICA
 
-## Included material
+Passive operator identification from application-side Input and Action events in five desktop applications.
 
-- `instrumentation/`: application-side Input and Action instrumentation for five desktop applications.
-- `instrumentation/common-sdk/`: the shared event schema, writer, privacy helpers, and Electron/Qt adapters.
-- `analysis/`: interaction construction, normalized behavioral-feature extraction, Action exposure analysis, cross-validation, ablation, and seen/unseen-task evaluation.
-- `tasks/`: the routine desktop-task prompts used by the experiment harness.
-- `samples/`: five sanitized traces, one per application. Each trace contains five consecutive interactions from one public composite-task example.
-- `scripts/`: deterministic trace sanitization and anonymity auditing.
+## Setup
 
-The upstream application source trees, compiled applications, dependency directories, login-state baselines, backend databases, controller transcripts, screenshots, and complete raw traces are intentionally excluded.
-
-## Applications
-
-| Application | Framework | Public instrumentation entry points |
-|---|---|---|
-| Element | Electron | main-process input bridge, preload Input events, business Action catalog |
-| OpenIM | Electron | renderer Input events, IPC bridge, messaging Actions |
-| Litemall | Electron | preload Input events and commerce Actions |
-| Store-POS | Electron | preload Input events and POS Actions |
-| Tokodon | Qt/Kirigami | Qt event filter, signals, and social Actions |
-
-## Quick checks
+Run from the artifact root with Python 3.10+. Raw telemetry extraction also requires Node.js 18+.
 
 ```bash
 python3 -m pip install -r config/analysis-requirements.txt
-bash scripts/audit-anonymity.sh
-python3 analysis/build-window-features.py \
-  --interactions samples/element.jsonl \
-  --out /tmp/replica-public-features \
-  --k 5
 ```
 
-The sample data are deliberately small and are not intended to reproduce the paper's reported classification scores. They verify the public schema and analysis path without releasing private account state or raw user content.
-
-## Rebuilding sanitized samples
-
-Artifact maintainers can regenerate the public sample from a private interaction file:
+## Run the samples
 
 ```bash
-node scripts/sanitize-interactions.mjs PRIVATE_INTERACTIONS.jsonl samples/
-bash scripts/audit-anonymity.sh
+python3 scripts/build-composite-sample.py --source samples/element/EC01/source-interactions.jsonl --out example --k 2
 ```
 
-The sanitizer pseudonymizes run and interaction identifiers, removes absolute timestamps and source paths, maps UI targets to generic categories, replaces keyboard values with nonlexical key classes, removes entered text, and normalizes pointer coordinates to the application view.
+## Training and evaluation
 
-The released schema, adapters, analysis scripts, and samples use only Input events, business-level Action events, and non-feature metadata. Route changes, renderer readiness, generic focus events, and internal application state transitions are not Action boundaries.
+Supply extracted atomic interactions as `INTERACTIONS.jsonl` and a `PAIRS.csv` with these columns.
+`app,controller,composite_task_id,task_id,round,run_id,participant_id,decision_model`.
+The main evaluation expects 400 independent composite executions per app, rounds 1–10, stable anonymous human participant IDs, and Qwen3-VL-235B agent runs.
 
-## Configuration
+```bash
+python3 analysis/build-composite-window-features.py --interactions INTERACTIONS.jsonl --definitions tasks/composite_tasks/source-task-mapping.csv --run-pairing PAIRS.csv --out features
+F=features/composite-window-features.csv
+python3 analysis/train-models.py --features "$F" --out models
+python3 analysis/evaluate-classifiers.py --features "$F" --out results/candidates
+bash evaluation/RQ1/run.sh results/RQ1 --features "$F"
+bash evaluation/RQ2/run.sh results/RQ2 --features "$F"
+bash evaluation/RQ3/run.sh results/RQ3 --features "$F"
+python3 evaluation/observations.py --features "$F" --interactions INTERACTIONS.jsonl --out results/observations
+```
 
-No endpoint or credential is embedded in this repository. Copy `config/env.example` to a local ignored file and provide only the values required by the component being tested. Do not commit fixture credentials or authenticated application profiles.
+## Cross-configuration evaluation
 
-## Double-blind notice
+Provide one Qwen3.8-Flash run per task and agent in `EXTERNAL.jsonl` and `EXTERNAL-PAIRS.csv`.
 
-Repository history and artifact-specific authorship metadata are intentionally absent. Copyright notices already present in excerpts of upstream open-source applications are retained because they identify the upstream projects, not the anonymous artifact authors.
+```bash
+python3 analysis/build-composite-window-features.py --external --interactions EXTERNAL.jsonl --definitions tasks/composite_tasks/source-task-mapping.csv --run-pairing EXTERNAL-PAIRS.csv --out external-features
+python3 evaluation/cross-configuration.py --features external-features/composite-window-features.csv --models models --out results/cross-configuration
+```
+
+## Timing evaluation
+
+Provide one independent Qwen3-VL-235B execution per task and agent in `TEST.jsonl` and `TEST-PAIRS.csv`. Use five complete Element recordings per agent for `ELEMENT-CONTINUOUS.jsonl`.
+
+```bash
+python3 evaluation/timing.py --experiment fixed --interactions TEST.jsonl --run-pairing TEST-PAIRS.csv --models models --out results/fixed
+python3 evaluation/timing.py --experiment random --interactions TEST.jsonl --run-pairing TEST-PAIRS.csv --models models --out results/random
+python3 evaluation/timing.py --experiment continuous --interactions ELEMENT-CONTINUOUS.jsonl --models models --out results/continuous
+```
+

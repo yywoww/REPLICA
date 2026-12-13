@@ -1,56 +1,259 @@
 {
-  "schemaVersion": "replica-evaluation-tasks-v1",
-  "selection": {"applications":5,"tasksPerApplication":10,"maximumWindowSize":5,"method":"Pilot-selected atomic operations concatenated offline; every atomic operation starts from an independently restored baseline."},
+  "selection": {
+    "applications": 5,
+    "tasksPerApplication": 10,
+    "method": "Pilot-selected atomic operations concatenated offline; every atomic operation starts from an independently restored baseline."
+  },
   "tasks": [
-    {"app":"element","taskId":"EC01","prompt":"Open Problem Discussion; mark it read; send five messages to Researcher, correcting one before sending."},
-    {"app":"element","taskId":"EC02","prompt":"Search for Problem Discussion; search for Researcher; send five messages, correcting one."},
-    {"app":"element","taskId":"EC03","prompt":"Scroll Problem Discussion up and back; mark it read; send five messages, correcting one."},
-    {"app":"element","taskId":"EC04","prompt":"Open and close the room information; search for Researcher; send five messages, correcting one."},
-    {"app":"element","taskId":"EC05","prompt":"Mark Problem Discussion as read; open Researcher; send five messages, correcting one."},
-    {"app":"element","taskId":"EC06","prompt":"Search for Researcher; send three messages, correcting one; inspect the room information; send two more."},
-    {"app":"element","taskId":"EC07","prompt":"Mark Problem Discussion as read; send three messages, correcting one; reopen Researcher; send two more."},
-    {"app":"element","taskId":"EC08","prompt":"Search for Researcher; send three messages, correcting one; toggle and restore notifications; send two more."},
-    {"app":"element","taskId":"EC09","prompt":"Mark Problem Discussion as read; send three messages, correcting one; search for the seeded marker; send two more."},
-    {"app":"element","taskId":"EC10","prompt":"Mark Problem Discussion as read; send four messages, correcting one; visit Problem Discussion and return; send one more."},
-    {"app":"openim","taskId":"OC01","prompt":"Open Lab Group; send four messages to OpenIM Beta and one to Researcher, correcting one."},
-    {"app":"openim","taskId":"OC02","prompt":"Search for Lab Group; send four messages to OpenIM Beta and one to Researcher, correcting one."},
-    {"app":"openim","taskId":"OC03","prompt":"Open and close the group profile; send four messages to OpenIM Beta and one to Researcher, correcting one."},
-    {"app":"openim","taskId":"OC04","prompt":"Mark Lab Group as read; send four messages to OpenIM Beta and one to Researcher, correcting one."},
-    {"app":"openim","taskId":"OC05","prompt":"Open OpenIM Beta; send four messages to OpenIM Beta and one to Researcher, correcting one."},
-    {"app":"openim","taskId":"OC06","prompt":"Search for OpenIM Beta; send four messages to OpenIM Beta and one to Researcher, correcting one."},
-    {"app":"openim","taskId":"OC07","prompt":"Send three messages to OpenIM Beta, correcting one; reopen the chat; send one message to Researcher and one to OpenIM Beta."},
-    {"app":"openim","taskId":"OC08","prompt":"Send three messages to OpenIM Beta, correcting one; inspect the profile; send one message to Researcher and one to OpenIM Beta."},
-    {"app":"openim","taskId":"OC09","prompt":"Send three messages to OpenIM Beta, correcting one; message Researcher; visit Lab Group and return; send one more message."},
-    {"app":"openim","taskId":"OC10","prompt":"Open Lab Group; scroll up and back; send four messages to OpenIM Beta and one to Researcher, correcting one."},
-    {"app":"litemall","taskId":"LC01","prompt":"Search for the towel; inspect and scroll its details; preview its image; favorite and unfavorite it."},
-    {"app":"litemall","taskId":"LC02","prompt":"Search for the towel; inspect, scroll, and preview it; add it to the cart; open checkout for the 80s towel and return."},
-    {"app":"litemall","taskId":"LC03","prompt":"Search for and inspect the towel; scroll its details; favorite it; visit checkout for the 80s towel; add and remove the towel."},
-    {"app":"litemall","taskId":"LC04","prompt":"Search for and inspect the towel; preview it; favorite and unfavorite it; visit checkout for the 80s towel."},
-    {"app":"litemall","taskId":"LC05","prompt":"Inspect, scroll, preview, and favorite the towel; add it to the cart; visit checkout for the 80s towel."},
-    {"app":"litemall","taskId":"LC06","prompt":"Search for, inspect, scroll, preview, and favorite the towel; add it to the cart and remove it."},
-    {"app":"litemall","taskId":"LC07","prompt":"Search for, inspect, scroll, and preview the towel; restore its favorite state; visit checkout for the 80s towel."},
-    {"app":"litemall","taskId":"LC08","prompt":"Search for, inspect, scroll, and favorite the towel; add it to the cart; visit checkout for the 80s towel."},
-    {"app":"litemall","taskId":"LC09","prompt":"Inspect, scroll, preview, and favorite the towel; visit checkout for the 80s towel; add and remove the towel."},
-    {"app":"litemall","taskId":"LC10","prompt":"Search for, inspect, scroll, preview, and favorite the towel; add it to the cart."},
-    {"app":"store-pos","taskId":"PC01","prompt":"Inspect Coca-Cola; add it and save the sale as a draft; select a test payment method."},
-    {"app":"store-pos","taskId":"PC02","prompt":"Add Coca-Cola; open the payment panel; add Coca-Cola again and clear the sale."},
-    {"app":"store-pos","taskId":"PC03","prompt":"Add Coca-Cola; save the sale as a draft; select a test payment method."},
-    {"app":"store-pos","taskId":"PC04","prompt":"Add Coca-Cola and save a draft; open the payment panel; select a test payment method."},
-    {"app":"store-pos","taskId":"PC05","prompt":"Adjust Coca-Cola quantity; add and remove Sprite; open the payment panel."},
-    {"app":"store-pos","taskId":"PC06","prompt":"Open the product list; inspect Coca-Cola; open the payment panel; add Coca-Cola and clear the sale."},
-    {"app":"store-pos","taskId":"PC07","prompt":"Inspect Coca-Cola; adjust its quantity; add Sprite; add Coca-Cola and save a draft."},
-    {"app":"store-pos","taskId":"PC08","prompt":"Search for and add Coca-Cola; open the payment panel; add Coca-Cola again and clear the sale."},
-    {"app":"store-pos","taskId":"PC09","prompt":"Inspect Coca-Cola; scroll the product list; save a draft; select a test payment method."},
-    {"app":"store-pos","taskId":"PC10","prompt":"Add Coca-Cola; adjust its quantity; clear the customer; open the payment panel."},
-    {"app":"tokodon","taskId":"TC01","prompt":"Open Home; publish a test post; bookmark and unbookmark the seeded post."},
-    {"app":"tokodon","taskId":"TC02","prompt":"Bookmark the seeded post; visit Local and return Home; visit Notifications and return."},
-    {"app":"tokodon","taskId":"TC03","prompt":"Scroll Home and reopen it; publish a test post; bookmark and unbookmark the seeded post."},
-    {"app":"tokodon","taskId":"TC04","prompt":"Bookmark and unbookmark the seeded post; visit Local and Notifications, returning Home after each."},
-    {"app":"tokodon","taskId":"TC05","prompt":"Inspect the seeded post; publish a test post; visit Notifications and return Home."},
-    {"app":"tokodon","taskId":"TC06","prompt":"Favorite the seeded post; visit Local and return; bookmark and unbookmark the post."},
-    {"app":"tokodon","taskId":"TC07","prompt":"Visit the profile and return Home; publish a test post; visit Notifications and return."},
-    {"app":"tokodon","taskId":"TC08","prompt":"Favorite and unfavorite the seeded post; visit Local and return; bookmark and unbookmark it."},
-    {"app":"tokodon","taskId":"TC09","prompt":"Visit Local and return; edit and publish a test post; bookmark and unbookmark the seeded post."},
-    {"app":"tokodon","taskId":"TC10","prompt":"Publish a test post; visit Notifications and return; publish a local-only post."}
+    {
+      "app": "element",
+      "taskId": "EC01",
+      "prompt": "Open Problem Discussion; mark it read; send five messages to Researcher, correcting one before sending."
+    },
+    {
+      "app": "element",
+      "taskId": "EC02",
+      "prompt": "Search for Problem Discussion; search for Researcher; send five messages, correcting one."
+    },
+    {
+      "app": "element",
+      "taskId": "EC03",
+      "prompt": "Scroll Problem Discussion up and back; mark it read; send five messages, correcting one."
+    },
+    {
+      "app": "element",
+      "taskId": "EC04",
+      "prompt": "Open and close the room information; search for Researcher; send five messages, correcting one."
+    },
+    {
+      "app": "element",
+      "taskId": "EC05",
+      "prompt": "Mark Problem Discussion as read; open Researcher; send five messages, correcting one."
+    },
+    {
+      "app": "element",
+      "taskId": "EC06",
+      "prompt": "Search for Researcher; send three messages, correcting one; inspect the room information; send two more."
+    },
+    {
+      "app": "element",
+      "taskId": "EC07",
+      "prompt": "Mark Problem Discussion as read; send three messages, correcting one; reopen Researcher; send two more."
+    },
+    {
+      "app": "element",
+      "taskId": "EC08",
+      "prompt": "Search for Researcher; send three messages, correcting one; toggle and restore notifications; send two more."
+    },
+    {
+      "app": "element",
+      "taskId": "EC09",
+      "prompt": "Mark Problem Discussion as read; send three messages, correcting one; search for the seeded marker; send two more."
+    },
+    {
+      "app": "element",
+      "taskId": "EC10",
+      "prompt": "Mark Problem Discussion as read; send four messages, correcting one; visit Problem Discussion and return; send one more."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC01",
+      "prompt": "Open Lab Group; send four messages to OpenIM Beta and one to Researcher, correcting one."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC02",
+      "prompt": "Search for Lab Group; send four messages to OpenIM Beta and one to Researcher, correcting one."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC03",
+      "prompt": "Open and close the group profile; send four messages to OpenIM Beta and one to Researcher, correcting one."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC04",
+      "prompt": "Mark Lab Group as read; send four messages to OpenIM Beta and one to Researcher, correcting one."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC05",
+      "prompt": "Open OpenIM Beta; send four messages to OpenIM Beta and one to Researcher, correcting one."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC06",
+      "prompt": "Search for OpenIM Beta; send four messages to OpenIM Beta and one to Researcher, correcting one."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC07",
+      "prompt": "Send three messages to OpenIM Beta, correcting one; reopen the chat; send one message to Researcher and one to OpenIM Beta."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC08",
+      "prompt": "Send three messages to OpenIM Beta, correcting one; inspect the profile; send one message to Researcher and one to OpenIM Beta."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC09",
+      "prompt": "Send three messages to OpenIM Beta, correcting one; message Researcher; visit Lab Group and return; send one more message."
+    },
+    {
+      "app": "openim",
+      "taskId": "OC10",
+      "prompt": "Open Lab Group; scroll up and back; send four messages to OpenIM Beta and one to Researcher, correcting one."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC01",
+      "prompt": "Search for the towel; inspect and scroll its details; preview its image; favorite and unfavorite it."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC02",
+      "prompt": "Search for the towel; inspect, scroll, and preview it; add it to the cart; open checkout for the 80s towel and return."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC03",
+      "prompt": "Search for and inspect the towel; scroll its details; favorite it; visit checkout for the 80s towel; add and remove the towel."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC04",
+      "prompt": "Search for and inspect the towel; preview it; favorite and unfavorite it; visit checkout for the 80s towel."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC05",
+      "prompt": "Inspect, scroll, preview, and favorite the towel; add it to the cart; visit checkout for the 80s towel."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC06",
+      "prompt": "Search for, inspect, scroll, preview, and favorite the towel; add it to the cart and remove it."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC07",
+      "prompt": "Search for, inspect, scroll, and preview the towel; restore its favorite state; visit checkout for the 80s towel."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC08",
+      "prompt": "Search for, inspect, scroll, and favorite the towel; add it to the cart; visit checkout for the 80s towel."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC09",
+      "prompt": "Inspect, scroll, preview, and favorite the towel; visit checkout for the 80s towel; add and remove the towel."
+    },
+    {
+      "app": "litemall",
+      "taskId": "LC10",
+      "prompt": "Search for, inspect, scroll, preview, and favorite the towel; add it to the cart."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC01",
+      "prompt": "Inspect Coca-Cola; add it and save the sale as a draft; select a test payment method."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC02",
+      "prompt": "Add Coca-Cola; open the payment panel; add Coca-Cola again and clear the sale."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC03",
+      "prompt": "Add Coca-Cola; save the sale as a draft; select a test payment method."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC04",
+      "prompt": "Add Coca-Cola and save a draft; open the payment panel; select a test payment method."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC05",
+      "prompt": "Adjust Coca-Cola quantity; add and remove Sprite; open the payment panel."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC06",
+      "prompt": "Open the product list; inspect Coca-Cola; open the payment panel; add Coca-Cola and clear the sale."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC07",
+      "prompt": "Inspect Coca-Cola; adjust its quantity; add Sprite; add Coca-Cola and save a draft."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC08",
+      "prompt": "Search for and add Coca-Cola; open the payment panel; add Coca-Cola again and clear the sale."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC09",
+      "prompt": "Inspect Coca-Cola; scroll the product list; save a draft; select a test payment method."
+    },
+    {
+      "app": "store-pos",
+      "taskId": "PC10",
+      "prompt": "Add Coca-Cola; adjust its quantity; clear the customer; open the payment panel."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC01",
+      "prompt": "Open Home; publish a test post; bookmark and unbookmark the seeded post."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC02",
+      "prompt": "Bookmark the seeded post; visit Local and return Home; visit Notifications and return."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC03",
+      "prompt": "Scroll Home and reopen it; publish a test post; bookmark and unbookmark the seeded post."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC04",
+      "prompt": "Bookmark and unbookmark the seeded post; visit Local and Notifications, returning Home after each."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC05",
+      "prompt": "Inspect the seeded post; publish a test post; visit Notifications and return Home."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC06",
+      "prompt": "Favorite the seeded post; visit Local and return; bookmark and unbookmark the post."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC07",
+      "prompt": "Visit the profile and return Home; publish a test post; visit Notifications and return."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC08",
+      "prompt": "Favorite and unfavorite the seeded post; visit Local and return; bookmark and unbookmark it."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC09",
+      "prompt": "Visit Local and return; edit and publish a test post; bookmark and unbookmark the seeded post."
+    },
+    {
+      "app": "tokodon",
+      "taskId": "TC10",
+      "prompt": "Publish a test post; visit Notifications and return; publish a local-only post."
+    }
   ]
 }

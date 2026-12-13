@@ -1,0 +1,49 @@
+{
+  "app": "openim",
+  "actions": [
+    {
+      "actionId": "conversation.open",
+      "category": "messaging_navigation"
+    },
+    {
+      "actionId": "conversation.open_group",
+      "category": "messaging_navigation"
+    },
+    {
+      "actionId": "conversation.search_open",
+      "category": "messaging_navigation"
+    },
+    {
+      "actionId": "conversation.search_submit",
+      "category": "messaging_navigation"
+    },
+    {
+      "actionId": "conversation.info_open",
+      "category": "messaging_navigation"
+    },
+    {
+      "actionId": "conversation.mark_read",
+      "category": "messaging_state"
+    },
+    {
+      "actionId": "conversation.pin_toggle",
+      "category": "messaging_state"
+    },
+    {
+      "actionId": "message.send",
+      "category": "messaging"
+    },
+    {
+      "actionId": "message.scroll_history",
+      "category": "messaging_navigation"
+    },
+    {
+      "actionId": "message.status_check",
+      "category": "messaging_state"
+    },
+    {
+      "actionId": "composer.emoji_open",
+      "category": "composer"
+    }
+  ]
+}

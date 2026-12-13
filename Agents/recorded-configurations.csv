@@ -1,0 +1,5 @@
+operator,framework_version,decision_model,model_version,executor,prompt_scaffold,generation_settings,fixed_across_apps,provenance_status
+Codex,codex-cli 0.163.0-alpha.11.1,Qwen3-VL-235B,not separately recorded,Codex runtime / structured computer-use controller,shared task prompt plus application success criterion,"temperature=0.1; max_tokens=256 for direct controller",yes,current CLI version and archived runner
+Hermes,Hermes Agent 0.20.5,Qwen3-VL-235B,not separately recorded,Hermes computer-use tools,shared task prompt plus application success criterion,framework defaults not preserved in processed traces,yes,current installation matches experiment-era 2026.8.19 build
+OpenClaw,OpenClaw 2026.7.1-2,Qwen3-VL-235B,not separately recorded,OpenClaw computer-use tools,shared task prompt plus application success criterion,framework defaults not preserved in processed traces,yes,current installation and archived manifests
+Human,n/a,n/a,n/a,native GUI input,task prompt and success criterion,n/a,yes,human runner
