@@ -52,3 +52,6 @@ python3 evaluation/timing.py --experiment random --interactions TEST.jsonl --run
 python3 evaluation/timing.py --experiment continuous --interactions ELEMENT-CONTINUOUS.jsonl --models models --out results/continuous
 ```
 
+## License
+
+Original REPLICA code is licensed under the MIT License in [LICENSE](LICENSE). Third-party components retain the licenses stated in their source files and in `LICENSES/`.
