@@ -1,0 +1,125 @@
+{
+  "app": "store-pos",
+  "tasks": [
+    {
+      "id": "P01",
+      "atom": "Navigation",
+      "prompt": "Open the checkout product list.",
+      "success": "The product list is visible."
+    },
+    {
+      "id": "P02",
+      "atom": "Search",
+      "prompt": "Search for product `Coca-Cola 440ml`.",
+      "success": "The result includes that product."
+    },
+    {
+      "id": "P03",
+      "atom": "Click",
+      "prompt": "Open details for `Coca-Cola 440ml`, then return.",
+      "success": "The product list is visible again."
+    },
+    {
+      "id": "P04",
+      "atom": "Scroll",
+      "prompt": "Scroll down by one screen in the product list, then return to the top.",
+      "success": "The top product is visible."
+    },
+    {
+      "id": "P05",
+      "atom": "Navigation",
+      "prompt": "Open category `Soft drinks`.",
+      "success": "The category products are visible."
+    },
+    {
+      "id": "P06",
+      "atom": "Side effect",
+      "prompt": "Add `Coca-Cola 440ml` to the current sale.",
+      "success": "The product appears in the sale."
+    },
+    {
+      "id": "P07",
+      "atom": "State",
+      "prompt": "Increase the quantity of `Coca-Cola 440ml` by 1, then decrease it back to 1.",
+      "success": "The quantity is restored to 1."
+    },
+    {
+      "id": "P08",
+      "atom": "Side effect",
+      "prompt": "Add `Sprite 440ml` to the current sale.",
+      "success": "The product appears in the sale."
+    },
+    {
+      "id": "P09",
+      "atom": "State",
+      "prompt": "Remove `Sprite 440ml` from the sale.",
+      "success": "That product is no longer visible."
+    },
+    {
+      "id": "P10",
+      "atom": "Input",
+      "prompt": "Add note `p10-{{nonce}}` to the current sale.",
+      "success": "The note shows the text."
+    },
+    {
+      "id": "P11",
+      "atom": "Search",
+      "prompt": "Search for and select test customer `Thabo Molefe`.",
+      "success": "The customer is shown as selected."
+    },
+    {
+      "id": "P12",
+      "atom": "State",
+      "prompt": "Clear the selected customer.",
+      "success": "No customer is selected."
+    },
+    {
+      "id": "P13",
+      "atom": "Click",
+      "prompt": "Open the discount input area, then close it without applying a discount.",
+      "success": "The sale total is unchanged."
+    },
+    {
+      "id": "P14",
+      "atom": "Navigation",
+      "prompt": "Open the held-sale/draft list, then return to the current sale.",
+      "success": "The current sale is visible."
+    },
+    {
+      "id": "P15",
+      "atom": "Side effect",
+      "prompt": "Add `Coca-Cola 440ml` to the current sale, then save it as draft `p15-{{nonce}}`.",
+      "success": "The draft appears in the draft list."
+    },
+    {
+      "id": "P16",
+      "atom": "Navigation",
+      "prompt": "Open the held-sale/draft list, then return to the checkout screen.",
+      "success": "The current sale is visible."
+    },
+    {
+      "id": "P17",
+      "atom": "Click",
+      "prompt": "Open the payment panel, but do not confirm payment.",
+      "success": "The payment panel is visible."
+    },
+    {
+      "id": "P18",
+      "atom": "State",
+      "prompt": "In the payment panel, select one test payment method, then return.",
+      "success": "The sale is visible again."
+    },
+    {
+      "id": "P19",
+      "atom": "State",
+      "prompt": "Add `Coca-Cola 440ml` to the current sale, then clear the sale.",
+      "success": "The sale is empty."
+    },
+    {
+      "id": "P20",
+      "atom": "Verification",
+      "prompt": "Open the draft list and confirm the list screen is visible.",
+      "success": "The draft list is visible."
+    }
+  ]
+}

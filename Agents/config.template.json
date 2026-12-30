@@ -1,0 +1,9 @@
+{
+  "model": "Qwen3-VL-235B",
+  "base_url_env": "REPLICA_MODEL_BASE_URL",
+  "api_key_env": "REPLICA_MODEL_API_KEY",
+  "framework_version": "RECORD_EXACT_VERSION",
+  "executor_version": "RECORD_EXACT_VERSION",
+  "generation_parameters": "RECORD_ACTUAL_PARAMETERS",
+  "collection_protocol": "Native GUI tools; task objective only; no filesystem or backend access by the agent"
+}

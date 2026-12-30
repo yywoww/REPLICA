@@ -1,0 +1,29 @@
+{
+  "application": "element",
+  "scenes": [
+    {
+      "id": "EL-C01",
+      "prompt": "Search for and open Discussion, mark it read, then open the researcher DM. Type 'Progress checked {{nonce}}', delete the final two characters, restore them, and send.",
+      "prerequisite": "Discussion has a genuine unread message."
+    },
+    {
+      "id": "EL-C02",
+      "prompt": "Open the researcher DM; open and close room information. Toggle notifications and restore their initial setting. Send 'Conversation checked; notification setting restored {{nonce}}'."
+    },
+    {
+      "id": "EL-C03",
+      "prompt": "Open the researcher DM; search for seed-e13 and exit search. Scroll up one page and return to the bottom. Type 'Record found {{nonce}}', delete the final two characters, restore them, and send.",
+      "prerequisite": "Sufficient scrollable history and the seed-e13 message exist."
+    },
+    {
+      "id": "EL-C04",
+      "prompt": "Open the researcher DM and send 'I will check Discussion {{nonce}}'. Open Discussion and return to the DM. Type 'Discussion checked; update follows {{nonce}}', delete the final two characters, restore them, and send."
+    },
+    {
+      "id": "EL-C05",
+      "prompt": "Open the researcher DM and inspect the delivery status of seed-e20. Toggle notifications and restore their initial setting. Send 'Delivery status checked; notifications unchanged {{nonce}}'.",
+      "prerequisite": "seed-e20 was sent by the study operator account."
+    }
+  ],
+  "validation": ""
+}

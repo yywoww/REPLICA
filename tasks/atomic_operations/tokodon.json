@@ -1,0 +1,125 @@
+{
+  "app": "tokodon",
+  "tasks": [
+    {
+      "id": "T01",
+      "atom": "Navigation",
+      "prompt": "Open the Home timeline.",
+      "success": "The Home post list is visible."
+    },
+    {
+      "id": "T02",
+      "atom": "Scroll and navigation",
+      "prompt": "Scroll down about one screen, return to the top, then click Home to reopen the timeline.",
+      "success": "The top of the Home timeline is visible after the Home navigation action."
+    },
+    {
+      "id": "T03",
+      "atom": "Click",
+      "prompt": "Open the details of post `baseline-tokodon-alpha`, then return to the timeline.",
+      "success": "The timeline is visible again."
+    },
+    {
+      "id": "T04",
+      "atom": "Search",
+      "prompt": "Search for user `agent` and open the profile.",
+      "success": "The user profile is visible."
+    },
+    {
+      "id": "T05",
+      "atom": "Click",
+      "prompt": "Open your profile, then return to Home.",
+      "success": "The Home timeline is visible."
+    },
+    {
+      "id": "T06",
+      "atom": "State",
+      "prompt": "Bookmark post `baseline-tokodon-alpha`.",
+      "success": "The post is visibly bookmarked."
+    },
+    {
+      "id": "T07",
+      "atom": "State",
+      "prompt": "Bookmark post `baseline-tokodon-alpha`, then remove the bookmark.",
+      "success": "The bookmark state is restored."
+    },
+    {
+      "id": "T08",
+      "atom": "State",
+      "prompt": "Favorite post `baseline-tokodon-alpha`.",
+      "success": "The post is visibly favorited."
+    },
+    {
+      "id": "T09",
+      "atom": "State",
+      "prompt": "Favorite post `baseline-tokodon-alpha`, then unfavorite it.",
+      "success": "The favorite state is restored."
+    },
+    {
+      "id": "T10",
+      "atom": "Search",
+      "prompt": "Search for `baseline-tokodon-alpha` and open the result.",
+      "success": "The matching result is visible."
+    },
+    {
+      "id": "T11",
+      "atom": "Click",
+      "prompt": "Open the Local timeline, then return to Home.",
+      "success": "The Home timeline is visible."
+    },
+    {
+      "id": "T12",
+      "atom": "Type and submit",
+      "prompt": "Publish the short post `t12-{{nonce}}`.",
+      "success": "The new post is visible."
+    },
+    {
+      "id": "T13",
+      "atom": "Edit",
+      "prompt": "Type `t13-{{nonce}}`, delete the final two characters, restore them, and publish the post.",
+      "success": "The new post is visible."
+    },
+    {
+      "id": "T14",
+      "atom": "Navigation",
+      "prompt": "Open Notifications, then return to Home.",
+      "success": "The Home timeline is visible."
+    },
+    {
+      "id": "T15",
+      "atom": "Search",
+      "prompt": "Search for the keyword `P06` and open the result.",
+      "success": "The matching result list is visible."
+    },
+    {
+      "id": "T16",
+      "atom": "Click",
+      "prompt": "Open Settings, then return to Home.",
+      "success": "The Home timeline is visible."
+    },
+    {
+      "id": "T17",
+      "atom": "Type and submit",
+      "prompt": "Publish the local-only post `t17-{{nonce}}`.",
+      "success": "The new local-only post is visible."
+    },
+    {
+      "id": "T18",
+      "atom": "Click",
+      "prompt": "Open the details of `baseline-tokodon-alpha`, then return to the timeline.",
+      "success": "The timeline is visible again."
+    },
+    {
+      "id": "T19",
+      "atom": "State",
+      "prompt": "Bookmark `baseline-tokodon-alpha`, then remove the bookmark.",
+      "success": "The bookmark state is restored."
+    },
+    {
+      "id": "T20",
+      "atom": "Verification",
+      "prompt": "Open your profile and confirm that `baseline-tokodon-alpha` is visible.",
+      "success": "The pre-seeded post is visible on the profile."
+    }
+  ]
+}

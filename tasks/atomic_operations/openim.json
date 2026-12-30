@@ -1,0 +1,125 @@
+{
+  "app": "openim",
+  "tasks": [
+    {
+      "id": "O01",
+      "atom": "Navigation",
+      "prompt": "Open the group chat `Lab Group`.",
+      "success": "The group-chat title is visible."
+    },
+    {
+      "id": "O02",
+      "atom": "Search",
+      "prompt": "Use search to open `Lab Group`.",
+      "success": "The group-chat title is visible."
+    },
+    {
+      "id": "O03",
+      "atom": "Scroll",
+      "prompt": "In the group chat, scroll upward by one screen, then return to the latest messages.",
+      "success": "The editor is visible."
+    },
+    {
+      "id": "O04",
+      "atom": "Click",
+      "prompt": "Open the group profile, then close it.",
+      "success": "The group chat is visible again."
+    },
+    {
+      "id": "O05",
+      "atom": "State",
+      "prompt": "Mark `Lab Group` as read.",
+      "success": "No unread indicator remains."
+    },
+    {
+      "id": "O06",
+      "atom": "Navigation",
+      "prompt": "Open the friend chat with `OpenIM Beta`.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "O07",
+      "atom": "Search",
+      "prompt": "Search for `OpenIM Beta` from the new-conversation flow and open it.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "O08",
+      "atom": "Text submit",
+      "prompt": "Send `o08-{{nonce}}` to `OpenIM Beta`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "O09",
+      "atom": "Text submit",
+      "prompt": "Send `o09-{{nonce}}` to `OpenIM Beta`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "O10",
+      "atom": "Edit",
+      "prompt": "Type `o10-{{nonce}}`, delete the final 2 characters, type them back, then send the message.",
+      "success": "The final message is sent."
+    },
+    {
+      "id": "O11",
+      "atom": "Click",
+      "prompt": "Open the emoji panel, then close it.",
+      "success": "The editor can still accept text."
+    },
+    {
+      "id": "O12",
+      "atom": "Navigation",
+      "prompt": "Return to the message list, then reopen `OpenIM Beta`.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "O13",
+      "atom": "Search",
+      "prompt": "Search for the seeded marker `seed-o13`, then exit search.",
+      "success": "The conversation is visible again."
+    },
+    {
+      "id": "O14",
+      "atom": "Scroll",
+      "prompt": "In the direct chat, scroll upward by one screen, then return to the bottom.",
+      "success": "The latest message is visible."
+    },
+    {
+      "id": "O15",
+      "atom": "Click",
+      "prompt": "Open the profile for `OpenIM Beta`, then close it.",
+      "success": "The direct chat is visible again."
+    },
+    {
+      "id": "O16",
+      "atom": "State",
+      "prompt": "Pin the conversation, then restore the original state.",
+      "success": "The setting is restored."
+    },
+    {
+      "id": "O17",
+      "atom": "Text submit",
+      "prompt": "Send `o17-{{nonce}}` to `Researcher`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "O18",
+      "atom": "Navigation",
+      "prompt": "Open `Lab Group`, then return to `OpenIM Beta`.",
+      "success": "The direct-chat title is visible."
+    },
+    {
+      "id": "O19",
+      "atom": "Text submit",
+      "prompt": "Send `o19-{{nonce}}` to `OpenIM Beta`.",
+      "success": "The message is shown as sent."
+    },
+    {
+      "id": "O20",
+      "atom": "Verification",
+      "prompt": "Inspect the send status of the seeded message `seed-o20`.",
+      "success": "It is shown as sent."
+    }
+  ]
+}
